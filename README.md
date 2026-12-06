@@ -182,3 +182,23 @@ search for `Bioinformatiker` in Berlin. Each profile keeps its own filters.
 - [ ] Run imports on a schedule and record the outcome of each run.
 - [ ] Use Prometheus to track import duration, failures and the time of the last successful import.
 - [ ] Build a Grafana dashboard that makes failed or overdue imports easy to spot.
+
+### External Configuration
+
+Move configurable application settings and search defaults from `config.py` into a dedicated `config.toml` file.
+
+The configuration file is intended to contain:
+
+- Application language, shared across the CLI and the future Flask interface.
+- Default country and maximum job listing age.
+- Additional search defaults where appropriate.
+- Number of results requested per API page.
+- Maximum number of pages retrieved per individual search.
+
+TOML was selected because it provides a human-readable configuration format with support for comments, native data types and structured sections. It can be read using Python's standard library without introducing additional dependencies.
+
+The existing `config.py` will remain responsible for loading, validating and providing configuration values. Individual JSON search profiles will continue to override global search defaults where applicable.
+
+Internal constants, provider-specific restrictions, supported languages, templates and path resolution will remain managed by the application. English will remain the fixed fallback language, and quick mode will continue to request a single page with up to five results, independently of the configured pagination settings.
+
+API credentials will continue to be managed separately through environment variables.
