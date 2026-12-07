@@ -8,14 +8,18 @@ LOCALES_DIR = Path(__file__).resolve().parent / "locales"
 
 #default-values to be safe
 DEFAULT_COUNTRY = "at"
+MAX_JOB_AGE_DAYS = 30           # Obergrenze für das Suchfenster.
+DEFAULT_MAX_DAYS_OLD = 14       # Hier kannst du z. B. 7 als Standard setzen.
 SEARCH_DEFAULTS = {
     "country": DEFAULT_COUNTRY,
     "location": None,
     "distance": None,
     "salary_min": None,
     "full_time_only": False,
-    "max_days_old": 30,
+    "max_days_old": DEFAULT_MAX_DAYS_OLD,
     "exclude": None,
+    "sort_by": "date",
+    "sort_dir": "up"
 }
 
 
@@ -23,15 +27,18 @@ SEARCH_DEFAULTS = {
 SUPPORTED_COUNTRIES = ["at", "de", "fr", "es", "it", "gb", "us", "au", "be", "br", "ca", "ch", "in", "mx", "nl", "nz", "pl", "sg", "za"]
 
 # adzuna --------------------
-RESULTS_PER_PAGE = 3
+RESULTS_PER_PAGE = 50
+MAX_PAGES_PER_SEARCH = 10       # Schutz vor zu vielen API-Aufrufen pro Suche.
+QUICK_RESULTS_PER_PAGE = 5      # --quick ruft nur Seite 1 mit dieser Größe ab.
+REJECTED_JOBS_DIR = Path("rejected_jobs")
 
-VORLAGE_COMPACT_FULL = {
+TEMPLATE_COMPACT_FULL = {
     "jobs": "DevOps",
     "country": "at",
     "location": "Wien",
     "distance": 20,
     "salary_min": 4000,
     "full_time_only": False,
-    "max_days_old": 30,
+    "max_days_old": DEFAULT_MAX_DAYS_OLD,
     "exclude": "Java C# Softwareentwicklung",
 }

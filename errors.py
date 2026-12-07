@@ -27,14 +27,22 @@ class JobHubError(Exception):
             "json_config_read_failed": "json_config_read_failed",
             "json_config_invalid_country": "json_config_invalid_country",
             "json_config_missing_jobs": "json_config_missing_jobs",
+            "json_config_invalid_jobs": "json_config_invalid_jobs",
+            "json_config_invalid_location": "json_config_invalid_location",
+            "json_config_invalid_profiles": "json_config_invalid_profiles",
             "json_config_missing_location": "json_config_missing_location",
             "json_config_invalid_text": "json_config_invalid_text",
             "json_config_not_object": "json_config_not_object",
             "json_config_unknown_fields": "json_config_unknown_fields",
             "json_config_invalid_integer": "json_config_invalid_integer",
+            "json_config_invalid_age": "json_config_invalid_age",
             "json_config_invalid_boolean": "json_config_invalid_boolean",
+            "json_config_invalid_choice": "json_config_invalid_choice",
 
-        }
+        },
+        "output": {
+            "rejected_jobs_write_failed": "rejected_jobs_write_failed",
+        },
     }
 
     def __init__(self, *, source, code, **values):
