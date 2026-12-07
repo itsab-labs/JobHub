@@ -202,3 +202,22 @@ The existing `config.py` will remain responsible for loading, validating and pro
 Internal constants, provider-specific restrictions, supported languages, templates and path resolution will remain managed by the application. English will remain the fixed fallback language, and quick mode will continue to request a single page with up to five results, independently of the configured pagination settings.
 
 API credentials will continue to be managed separately through environment variables.
+
+### Future Feature – Search History & Analytics (Priority 4)
+
+After completing the core database integration and Flask user interface, JobHub may be extended with historical search tracking and statistical analysis.
+
+Planned functionality:
+
+- Persistent identification of individual search combinations (`search_id`).
+- Tracking of individual search executions (`search_run_id`).
+- Storage of search parameters and execution timestamps.
+- Tracking of total reported, retrieved, unique, newly discovered and previously known job listings.
+- Historical analysis of job availability by job title, location, country and time.
+- Identification of particularly productive or unproductive search combinations.
+- Visualization of trends and search statistics within the Flask interface.
+- Optional analysis of overlaps between different search combinations.
+
+**Implementation priority:** Low (Priority 4).
+
+This feature is intentionally postponed until the core functionality of JobHub is stable and usable. Its implementation must not delay the completion of the initial portfolio project.
