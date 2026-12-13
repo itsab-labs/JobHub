@@ -3,6 +3,8 @@
 !locales/*.json
 !testfile_config.json
 ToDos.md
+#no databases in any case!
+*.db
 
 # Byte-compiled / optimized / DLL files
 __pycache__/
@@ -222,3 +224,4 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
