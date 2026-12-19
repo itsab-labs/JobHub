@@ -5,13 +5,15 @@
 ToDos.md
 #no databases in any case!
 *.db
+#no strange pycharm stuff
+*.xml
 
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]
 *$py.class
 
-# C extensions
+# C extensionss
 *.so
 
 # Distribution / packaging
