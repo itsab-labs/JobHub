@@ -166,6 +166,7 @@ search for `Bioinformatiker` in Berlin. Each profile keeps its own filters.
 - [ ] Start an import from the web interface.
 - [ ] Bookmark or hide listings.
 - [ ] Add personal notes and track application status.
+- [ ] Show either all available job listings or only newly found since date xy
 
 ### GitHub Actions – Continuous integration
 
