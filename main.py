@@ -6,20 +6,26 @@ Coordinates the search: profiles, pages, results, and error log.
 Version 0.2
 """
 
-#packaages from the python universe :)
-from argparse import Namespace
-from datetime import datetime, timezone
+# packaages from the python universe :)
 import json
-from pathlib import Path
 import sys
+from argparse import Namespace
+from datetime import UTC, datetime
+from pathlib import Path
 
-#s own modules
+import my_parser
+
+# s own modules
 from adzuna_api_call import search_jobs_adzuna
-from config import MAX_PAGES_PER_SEARCH, QUICK_RESULTS_PER_PAGE, REJECTED_JOBS_DIR
-from config import SEARCH_DEFAULTS, TEMPLATE_COMPACT_FULL
+from config import (
+    MAX_PAGES_PER_SEARCH,
+    QUICK_RESULTS_PER_PAGE,
+    REJECTED_JOBS_DIR,
+    SEARCH_DEFAULTS,
+    TEMPLATE_COMPACT_FULL,
+)
 from errors import JobHubError
 from json_config import load_search_profiles
-import my_parser
 from translations import translate
 
 
@@ -42,7 +48,9 @@ def main(argv=None):
 
     print(translate("searches_planned", count=len(searches)), flush=True)
     if args.quick:
-        print(translate("quick_search_enabled", size=QUICK_RESULTS_PER_PAGE), flush=True)
+        print(
+            translate("quick_search_enabled", size=QUICK_RESULTS_PER_PAGE), flush=True
+        )
 
     run = run_searches(searches, quick=args.quick)
 
@@ -50,14 +58,22 @@ def main(argv=None):
     # und die bis dahin abgelehnten Anzeigen speichern.
     if run["jobs"] or run["request_error"] is None:
         print_search_results(run["jobs"])
-    print(translate("search_run_summary", jobs=len(run["jobs"]), rejected=len(run["rejected_jobs"])))
+    print(
+        translate(
+            "search_run_summary",
+            jobs=len(run["jobs"]),
+            rejected=len(run["rejected_jobs"]),
+        )
+    )
     if run["last_request_at"] is not None:
         print(translate("search_last_request_at", time=run["last_request_at"]))
     for search_number in run["limited_searches"]:
         print(
-            translate("search_page_limit_reached",
-                      search=search_number,
-                      limit=MAX_PAGES_PER_SEARCH),
+            translate(
+                "search_page_limit_reached",
+                search=search_number,
+                limit=MAX_PAGES_PER_SEARCH,
+            ),
             file=sys.stderr,
         )
 
@@ -83,8 +99,7 @@ def format_error(error):
     # Jeden davon formatieren und die fertigen Texte zeilenweise verbinden.
     if error.code == "json_config_profile_errors":
         return "\n".join(
-            format_error(single_error)
-            for single_error in error.values["errors"]
+            format_error(single_error) for single_error in error.values["errors"]
         )
 
     # Hier landen die Einzelfehler. Ihre Meldung wird übersetzt.
@@ -136,13 +151,16 @@ def run_searches(searches, *, quick=False):
     limited_searches = []
 
     for search_number, args in enumerate(searches, start=1):
-        print(translate(
-            "search_progress",
-            current=search_number,
-            total=len(searches),
-            job=args.jobs,
-            location=args.location or translate("location_unspecified")
-        ), flush=True)
+        print(
+            translate(
+                "search_progress",
+                current=search_number,
+                total=len(searches),
+                job=args.jobs,
+                location=args.location or translate("location_unspecified"),
+            ),
+            flush=True,
+        )
         # Nur Suchfilter speichern, keine Dateipfade oder Zugangsdaten.
         # grundlage für später für prio4 projekt
         search_context = {
@@ -155,40 +173,42 @@ def run_searches(searches, *, quick=False):
 
         try:
             for batch in search_jobs_adzuna(args, quick=quick):
-
                 # Display search information after receiving the first page.
                 if batch["page"] == 1:
-
                     if batch["count"] is not None:
-                        print(translate(
-                            "search_total_hits",
-                            count=batch["count"]
-                        ), flush=True)
+                        print(
+                            translate("search_total_hits", count=batch["count"]),
+                            flush=True,
+                        )
 
-                        print(translate(
-                            "search_pages_planned",
-                            available=batch["total_pages"],
-                            planned=batch["pages_to_fetch"]
-                        ), flush=True)
+                        print(
+                            translate(
+                                "search_pages_planned",
+                                available=batch["total_pages"],
+                                planned=batch["pages_to_fetch"],
+                            ),
+                            flush=True,
+                        )
 
                     else:
-                        print(translate(
-                            "search_count_unknown"
-                        ), flush=True)
+                        print(translate("search_count_unknown"), flush=True)
 
                 # Display the progress for every retrieved page.
                 if batch["pages_to_fetch"]:
-                    print(translate(
-                        "search_page_progress",
-                        current=batch["page"],
-                        total=batch["pages_to_fetch"]
-                    ), flush=True)
+                    print(
+                        translate(
+                            "search_page_progress",
+                            current=batch["page"],
+                            total=batch["pages_to_fetch"],
+                        ),
+                        flush=True,
+                    )
 
                 else:
-                    print(translate(
-                        "search_page_retrieved",
-                        current=batch["page"]
-                    ), flush=True)
+                    print(
+                        translate("search_page_retrieved", current=batch["page"]),
+                        flush=True,
+                    )
 
                 last_request_at = batch["requested_at"]
                 match = {
@@ -200,7 +220,9 @@ def run_searches(searches, *, quick=False):
 
                 for rejected in batch["rejected_jobs"]:
                     error = rejected["error"]
-                    error["message"] = translate(error["message_key"], **error["details"])
+                    error["message"] = translate(
+                        error["message_key"], **error["details"]
+                    )
                     rejected_jobs.append({**rejected, "match": match})
 
                 if batch["page_limit_reached"]:
@@ -244,7 +266,7 @@ def save_rejected_jobs(rejected_jobs, directory):
         return None
 
     # Ein Dateiname pro Lauf. 'x' schützt vorhandene Fehlerdateien vor Überschreiben.
-    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S_%fZ")
+    stamp = datetime.now(UTC).strftime("%Y%m%dT%H%M%S_%fZ")
     path = directory / f"rejected_jobs_{stamp}.json"
     try:
         directory.mkdir(parents=True, exist_ok=True)
@@ -252,13 +274,15 @@ def save_rejected_jobs(rejected_jobs, directory):
             json.dump(rejected_jobs, file, indent=2, ensure_ascii=False)
             file.write("\n")
     except OSError as error:
-        raise JobHubError(source="output", code="rejected_jobs_write_failed", path=str(path)) from error
+        raise JobHubError(
+            source="output", code="rejected_jobs_write_failed", path=str(path)
+        ) from error
     return path
 
 
 def print_search_results(jobs):
     if not jobs:
-        print(f"{translate("no_matching_jobs_found")}")
+        print(f"{translate('no_matching_jobs_found')}")
         return
 
     for job in jobs:
@@ -273,6 +297,7 @@ def write_template(template_type: str, filename: Path):
         with filename.open("x", encoding="utf-8") as file:
             json.dump(TEMPLATE_COMPACT_FULL, file, indent=4, ensure_ascii=False)
 
+
 # muss IMMER ganz am Ende stehen - sonst erkennt python die ganzen anderen funktionen nicht
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()

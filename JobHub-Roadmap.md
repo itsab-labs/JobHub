@@ -166,6 +166,7 @@ Die Zahl „abgerufen“ ist nicht automatisch die Gesamtzahl der verfügbaren T
 from dataclasses import dataclass
 from datetime import datetime
 
+
 @dataclass(frozen=True)
 class Job:
     source: str

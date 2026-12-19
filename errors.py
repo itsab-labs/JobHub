@@ -20,7 +20,6 @@ class JobHubError(Exception):
             "adzuna_field_not_dictionary": "adzuna_field_not_dictionary",
             "adzuna_field_salary_is_predicted_not_boolean": "adzuna_field_salary_is_predicted_not_boolean",
             "adzuna_field_not_number": "adzuna_field_not_number",
-
         },
         "json_config": {
             "json_config_non_valid_json": "json_config_non_valid_json",
@@ -38,7 +37,6 @@ class JobHubError(Exception):
             "json_config_invalid_age": "json_config_invalid_age",
             "json_config_invalid_boolean": "json_config_invalid_boolean",
             "json_config_invalid_choice": "json_config_invalid_choice",
-
         },
         "output": {
             "rejected_jobs_write_failed": "rejected_jobs_write_failed",

@@ -5,18 +5,19 @@ Status: Version 0.1 alpha :-)
 
 Ruft Adzuna seitenweise ab und prüft jede Anzeige einzeln.
 """
+
 # packages from the python universe :-) ----------
-from datetime import datetime, timezone
+import math
 import os
+from datetime import UTC, datetime
 from pathlib import Path
+
 import requests
 from dotenv import load_dotenv
-import math
 
 # own modules ------------------------------------------
 from config import MAX_PAGES_PER_SEARCH, QUICK_RESULTS_PER_PAGE, RESULTS_PER_PAGE
 from errors import JobHubError
-
 
 # .env neben dieser Python-Datei laden.
 load_dotenv(Path(__file__).resolve().parent / ".env")
@@ -24,7 +25,7 @@ load_dotenv(Path(__file__).resolve().parent / ".env")
 
 def utc_now():
     # ISO-Text lässt sich direkt als JSON schreiben; +00:00 bedeutet UTC.
-    return datetime.now(timezone.utc).isoformat()
+    return datetime.now(UTC).isoformat()
 
 
 def search_jobs_adzuna(args, *, quick=False):
@@ -127,12 +128,15 @@ def fetch_page(url, params):
         raise JobHubError(source="adzuna", code="timeout") from error
     except requests.exceptions.HTTPError as error:
         code = (
-            error.response.status_code if error.response is not None
+            error.response.status_code
+            if error.response is not None
             else "request_failed_or_non_valid"
         )
         raise JobHubError(source="adzuna", code=code) from error
     except requests.exceptions.RequestException as error:
-        raise JobHubError(source="adzuna", code="request_failed_or_non_valid") from error
+        raise JobHubError(
+            source="adzuna", code="request_failed_or_non_valid"
+        ) from error
 
     try:
         data = response.json()
@@ -167,16 +171,18 @@ def parse_page(results):
             job = parse_job(result)
         except JobHubError as error:
             # Nur diese Anzeige überspringen. HTTP-Fehler entstehen in fetch_page.
-            rejected_jobs.append({
-                "position_on_page": position,
-                "raw_job": result,
-                "error": {
-                    "source": error.source,
-                    "code": error.code,
-                    "message_key": error.message_key,
-                    "details": error.values,
-                },
-            })
+            rejected_jobs.append(
+                {
+                    "position_on_page": position,
+                    "raw_job": result,
+                    "error": {
+                        "source": error.source,
+                        "code": error.code,
+                        "message_key": error.message_key,
+                        "details": error.values,
+                    },
+                }
+            )
             continue
         jobs.append(job)
 
@@ -208,13 +214,16 @@ def parse_job(result):
         "salary_is_predicted": get_prediction_flag(result),
     }
 
-#-----------------------------------------
+
+# -----------------------------------------
 def get_text(data, key, *, required=False):
     value = data.get(key)
 
     if value is None:
         if required:
-            raise JobHubError(source="adzuna", code="adzuna_required_field_missing", field=key)
+            raise JobHubError(
+                source="adzuna", code="adzuna_required_field_missing", field=key
+            )
         return None
 
     if not isinstance(value, str):
@@ -224,12 +233,15 @@ def get_text(data, key, *, required=False):
 
     if not value:
         if required:
-            raise JobHubError(source="adzuna", code="adzuna_required_field_is_empty", field=key)
+            raise JobHubError(
+                source="adzuna", code="adzuna_required_field_is_empty", field=key
+            )
         return None
 
     return value
 
-#-----------------------------------------
+
+# -----------------------------------------
 def get_object(data, key):
     value = data.get(key)
 
@@ -237,11 +249,14 @@ def get_object(data, key):
         return {}
 
     if not isinstance(value, dict):
-        raise JobHubError(source="adzuna", code="adzuna_field_not_dictionary", field=key)
+        raise JobHubError(
+            source="adzuna", code="adzuna_field_not_dictionary", field=key
+        )
 
     return value
 
-#-----------------------------------------
+
+# -----------------------------------------
 def get_prediction_flag(data):
     value = data.get("salary_is_predicted")
 
@@ -254,9 +269,12 @@ def get_prediction_flag(data):
         if value in ("1", 1):
             return True
 
-    raise JobHubError(source="adzuna", code="adzuna_field_salary_is_predicted_not_boolean")
+    raise JobHubError(
+        source="adzuna", code="adzuna_field_salary_is_predicted_not_boolean"
+    )
 
-#-----------------------------------------
+
+# -----------------------------------------
 def get_number(data, key):
     value = data.get(key)
 

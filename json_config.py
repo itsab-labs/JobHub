@@ -1,12 +1,15 @@
 # json_config.py
 
-#ToDo: --sort_by und --sort_dir noch hinzufügen
+# ToDo: --sort_by und --sort_dir noch hinzufügen
 
 import json
 
 from config import (
-    DEFAULT_COUNTRY, DEFAULT_MAX_DAYS_OLD, MAX_JOB_AGE_DAYS,
-    SEARCH_DEFAULTS, SUPPORTED_COUNTRIES,
+    DEFAULT_COUNTRY,
+    DEFAULT_MAX_DAYS_OLD,
+    MAX_JOB_AGE_DAYS,
+    SEARCH_DEFAULTS,
+    SUPPORTED_COUNTRIES,
 )
 from errors import JobHubError
 
@@ -21,7 +24,7 @@ def normalize_text_list(value, error_code):
     # falls wert vorhanden mach daraus ne Liste, falls Liste vorhanden, passt das
     if isinstance(value, str):
         value = [value]
-    #falls keine Liste oder kein Wert: Fehler werfen
+    # falls keine Liste oder kein Wert: Fehler werfen
     if not isinstance(value, list) or not value:
         raise config_error(error_code)
 
@@ -152,9 +155,7 @@ def load_search_profiles(path):
         with path.open("r", encoding="utf-8") as file:
             config = json.load(file)
     except (OSError, UnicodeDecodeError) as error:
-        raise config_error(
-            "json_config_read_failed", filename=str(path)
-        ) from error
+        raise config_error("json_config_read_failed", filename=str(path)) from error
     except json.JSONDecodeError as error:
         raise config_error(
             "json_config_non_valid_json",

@@ -1,14 +1,16 @@
 import json
+from functools import cache
 
-from config import DEFAULT_LANGUAGE, SUPPORTED_LANGUAGES, LOCALES_DIR, LANGUAGE
-from functools import lru_cache
+from config import DEFAULT_LANGUAGE, LANGUAGE, LOCALES_DIR, SUPPORTED_LANGUAGES
 
-@lru_cache(maxsize=None)
+
+@cache
 def load_translations(lang):
     path = LOCALES_DIR / f"{lang}.json"
 
     with path.open(encoding="utf-8") as file:
         return json.load(file)
+
 
 def translate(key, *, lang=LANGUAGE, **values):
     if lang not in SUPPORTED_LANGUAGES:

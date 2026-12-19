@@ -4,28 +4,29 @@ from pathlib import Path
 
 from config import DEFAULT_MAX_DAYS_OLD, MAX_JOB_AGE_DAYS, SUPPORTED_COUNTRIES
 
+
 def parse_options(argv=None):
 
-    parser = argparse.ArgumentParser(description="Suche nach Stellenanzeigen.",
-                                     epilog="Beispiel: python main.py --help",
-                                     prog="JobHub (c) Basti xD")
+    parser = argparse.ArgumentParser(
+        description="Suche nach Stellenanzeigen.",
+        epilog="Beispiel: python main.py --help",
+        prog="JobHub (c) Basti xD",
+    )
 
     input_group_01 = parser.add_mutually_exclusive_group(required=True)
 
-    parser.add_argument(
-        "--version",
-        action="version",
-        version="%(prog)s v0.1"
-    )
+    parser.add_argument("--version", action="version", version="%(prog)s v0.1")
 
     input_group_01.add_argument(
-        "--jobs", "-j",
+        "--jobs",
+        "-j",
         type=str,
         metavar="JOB",
         help="jobdescription, e.g. --job 'DevOps'",
     )
     input_group_01.add_argument(
-        "--load_config_file", "--lcf",
+        "--load_config_file",
+        "--lcf",
         type=Path,
         metavar="config.json",
         help=(
@@ -34,7 +35,8 @@ def parse_options(argv=None):
         ),
     )
     input_group_01.add_argument(
-        "--create_job_template", "--cjt",
+        "--create_job_template",
+        "--cjt",
         help="Create a job template (json) to be read-in.",
         nargs="?",
         const="compact_full",
@@ -42,36 +44,38 @@ def parse_options(argv=None):
     )
 
     parser.add_argument(
-        "--filename",
-        type=Path,
-        help="filename for the chosen template"
+        "--filename", type=Path, help="filename for the chosen template"
     )
 
     parser.add_argument(
-        "--exclude", "--excl",
+        "--exclude",
+        "--excl",
         type=str,
         metavar="EXCLUDE",
         help="Exclude certain words from the job description, e.g. --exclude 'Python'\n"
-             " if there are more than on word, separate them by a blanc," 
-             "e.g. --exclude 'Python Java'",
+        " if there are more than on word, separate them by a blanc,"
+        "e.g. --exclude 'Python Java'",
     )
 
     parser.add_argument(
-        "--location", "-l",
+        "--location",
+        "-l",
         type=str,
         metavar="LOCATION",
         help="Location to search for jobs, e.g. --location 'Wien'",
     )
 
     parser.add_argument(
-        "--distance", "-d",
+        "--distance",
+        "-d",
         type=int,
         metavar="DISTANCE in km",
         help="Distance in kilometers to search for jobs, e.g. --distance 50",
     )
 
     parser.add_argument(
-        "--country", "-c",
+        "--country",
+        "-c",
         type=str,
         choices=SUPPORTED_COUNTRIES,
         default="at",
@@ -79,19 +83,22 @@ def parse_options(argv=None):
     )
 
     parser.add_argument(
-        "--salary_min", "-s",
+        "--salary_min",
+        "-s",
         type=int,
         help="The minimum salary we wish to get results for, e.g. --salary_min 50000",
     )
 
     parser.add_argument(
-        "--full_time_only", "--fto",
+        "--full_time_only",
+        "--fto",
         action="store_true",
-        help=f"Only show full time jobs, e.g. --full_time_only, default: %(default)s",
+        help="Only show full time jobs, e.g. --full_time_only, default: %(default)s",
     )
 
     parser.add_argument(
-        "--max_days_old", "--mdo",
+        "--max_days_old",
+        "--mdo",
         type=int,
         metavar="DAYS",
         default=DEFAULT_MAX_DAYS_OLD,
