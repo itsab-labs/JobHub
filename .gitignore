@@ -1,6 +1,6 @@
 #project specific:
 *.json
-!locales/*.json
+!jobhub/locales/*.json
 !testfile_config.json
 ToDos.md
 #no databases in any case!
