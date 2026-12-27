@@ -1,0 +1,21 @@
+[app]
+language = "de"
+
+[search]
+country = "at"
+max_days_old = 14
+
+[adzuna]
+results_per_page = 50
+max_pages_per_search = 10
+
+[database]
+testing = true
+path = "jobhub.db"
+test_path = "jobhub_test.db"
+
+[output]
+rejected_jobs_dir = "rejected_jobs"
+
+[import]
+default_profile_file = "standard.json"

@@ -42,6 +42,11 @@ def parse_options(argv=None):
         const="compact_full",
         choices=("compact_full",),
     )
+    input_group_01.add_argument(
+        "--use-default-profile",
+        action="store_true",
+        help="Load the search profile(s) configured in config.toml.",
+    )
 
     parser.add_argument(
         "--filename", type=Path, help="filename for the chosen template"
@@ -103,20 +108,6 @@ def parse_options(argv=None):
         metavar="DAYS",
         default=DEFAULT_MAX_DAYS_OLD,
         help=f"max days old of job offers in days (1 to {MAX_JOB_AGE_DAYS}, Default: %(default)s).",
-    )
-
-    parser.add_argument(
-        "--sort_by",
-        choices=["date", "relevance"],
-        default="date",
-        help="Sort the results by date or relevance (default: %(default)s).",
-    )
-
-    parser.add_argument(
-        "--sort_dir",
-        choices=["up", "down"],
-        default="up",
-        help="Sort the results in ascending or descending order (default: %(default)s).",
     )
 
     parser.add_argument(

@@ -97,24 +97,6 @@ def validate_search_config(config):
             allowed=", ".join(SUPPORTED_COUNTRIES),
         )
 
-    sort_by = settings["sort_by"]
-    if not isinstance(sort_by, str) or sort_by not in ("date", "relevance"):
-        raise config_error(
-            "json_config_invalid_choice",
-            field="sort_by",
-            value=sort_by,
-            allowed="date, relevance",
-        )
-
-    sort_dir = settings["sort_dir"]
-    if not isinstance(sort_dir, str) or sort_dir not in ("up", "down"):
-        raise config_error(
-            "json_config_invalid_choice",
-            field="sort_dir",
-            value=sort_dir,
-            allowed="up, down",
-        )
-
     # JSON-null wird beim Einlesen zu Python-None und bedeutet hier: kein Filter.
     # Alle anderen Werte müssen ganze Zahlen ab 0 sein.
     # type(value) is int schließt True und False aus.

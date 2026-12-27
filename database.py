@@ -58,4 +58,3 @@ def save_jobs(connection, jobs, seen_at):
     ]
     with connection:
         connection.executemany(UPSERT, rows)
-

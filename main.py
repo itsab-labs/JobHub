@@ -26,6 +26,7 @@ from config import (
     REJECTED_JOBS_DIR,
     SEARCH_DEFAULTS,
     TEMPLATE_COMPACT_FULL,
+    DEFAULT_PROFILE_PATH,
 )
 from errors import JobHubError
 from json_config import load_search_profiles
@@ -37,15 +38,19 @@ def main(argv=None):
     args = my_parser.parse_options(argv)
 
     if args.create_job_template is not None:
-        filename = args.filename or Path("template_generated.json")
+        filename = args.filename #or Path("template_generated.json")
         write_template(args.create_job_template, filename)
         return
 
+    profile_path = (
+        DEFAULT_PROFILE_PATH if args.use_default_profile else args.load_config_file
+    )
+
     try:
-        if args.load_config_file is None:
+        if profile_path is None:
             searches = [args]
         else:
-            profiles = load_search_profiles(args.load_config_file)
+            profiles = load_search_profiles(profile_path)
             searches = build_search_requests(profiles)
     except JobHubError as error:
         raise SystemExit(format_error(error)) from None
@@ -93,11 +98,13 @@ def main(argv=None):
         if path is not None:
             print(translate("rejected_jobs_saved", path=path))
 
-    seen_at = utc_now()
+    if run["jobs"]:
+        seen_at = utc_now()
+        with closing(connect_db()) as connection:
+            initialize_db(connection)
+            save_jobs(connection, run["jobs"], seen_at)
 
-    with closing(connect_db()) as connection:
-        initialize_db(connection)
-        save_jobs(connection, run["jobs"], seen_at)
+
 
     if failures:
         raise SystemExit("\n".join(failures))
