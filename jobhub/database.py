@@ -42,6 +42,7 @@ ON CONFLICT (source, country, external_id) DO UPDATE SET
     url = excluded.url,
     location = excluded.location,
     last_seen = excluded.last_seen
+WHERE excluded.last_seen >= jobs.last_seen
 """
 
 def connect_db(db_path=ACTIVE_DB_PATH):
