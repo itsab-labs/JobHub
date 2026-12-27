@@ -1,9 +1,11 @@
 import tomllib
 from pathlib import Path
 
-PROJECT_DIR = Path(__file__).resolve().parent
-CONFIG_PATH = PROJECT_DIR / "config.toml"
+PACKAGE_DIR = Path(__file__).resolve().parent
+PROJECT_DIR = PACKAGE_DIR.parent
 
+CONFIG_PATH = PROJECT_DIR / "config.toml"
+LOCALES_DIR = PACKAGE_DIR / "locales"
 
 def _load_toml() -> dict:
     try:
@@ -32,7 +34,6 @@ _CONFIG = _load_toml()
 LANGUAGE = _required("app", "language", str)
 DEFAULT_LANGUAGE = "en"
 SUPPORTED_LANGUAGES = {"de", "en"}
-LOCALES_DIR = PROJECT_DIR / "locales"
 
 # Suche
 DEFAULT_COUNTRY = _required("search", "country", str)

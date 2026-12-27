@@ -14,13 +14,12 @@ from datetime import UTC, datetime
 from pathlib import Path
 from contextlib import closing
 
-from database import connect_db, initialize_db, save_jobs
-from adzuna_api_call import utc_now
-import my_parser
+from .database import connect_db, initialize_db, save_jobs
+from .adzuna_api_call import utc_now, search_jobs_adzuna
+from . import my_parser
 
 # s own modules
-from adzuna_api_call import search_jobs_adzuna
-from config import (
+from .config import (
     MAX_PAGES_PER_SEARCH,
     QUICK_RESULTS_PER_PAGE,
     REJECTED_JOBS_DIR,
@@ -28,9 +27,9 @@ from config import (
     TEMPLATE_COMPACT_FULL,
     DEFAULT_PROFILE_PATH,
 )
-from errors import JobHubError
-from json_config import load_search_profiles
-from translations import translate
+from .errors import JobHubError
+from .json_config import load_search_profiles
+from .translations import translate
 
 
 

@@ -1,7 +1,7 @@
 import json
 from functools import cache
 
-from config import DEFAULT_LANGUAGE, LANGUAGE, LOCALES_DIR, SUPPORTED_LANGUAGES
+from .config import DEFAULT_LANGUAGE, LANGUAGE, LOCALES_DIR, SUPPORTED_LANGUAGES
 
 
 @cache

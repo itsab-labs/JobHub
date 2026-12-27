@@ -16,8 +16,8 @@ import requests
 from dotenv import load_dotenv
 
 # own modules ------------------------------------------
-from config import MAX_PAGES_PER_SEARCH, QUICK_RESULTS_PER_PAGE, RESULTS_PER_PAGE
-from errors import JobHubError
+from .config import MAX_PAGES_PER_SEARCH, QUICK_RESULTS_PER_PAGE, RESULTS_PER_PAGE
+from .errors import JobHubError
 
 # .env neben dieser Python-Datei laden.
 load_dotenv(Path(__file__).resolve().parent / ".env")

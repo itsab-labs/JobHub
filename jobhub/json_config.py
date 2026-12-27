@@ -4,14 +4,14 @@
 
 import json
 
-from config import (
+from .config import (
     DEFAULT_COUNTRY,
     DEFAULT_MAX_DAYS_OLD,
     MAX_JOB_AGE_DAYS,
     SEARCH_DEFAULTS,
     SUPPORTED_COUNTRIES,
 )
-from errors import JobHubError
+from .errors import JobHubError
 
 
 def config_error(code, **values):

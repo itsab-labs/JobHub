@@ -1,6 +1,6 @@
 import sqlite3
 
-from config import ACTIVE_DB_PATH
+from .config import ACTIVE_DB_PATH
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS jobs (

@@ -2,7 +2,7 @@
 import argparse
 from pathlib import Path
 
-from config import DEFAULT_MAX_DAYS_OLD, MAX_JOB_AGE_DAYS, SUPPORTED_COUNTRIES
+from .config import DEFAULT_MAX_DAYS_OLD, MAX_JOB_AGE_DAYS, SUPPORTED_COUNTRIES
 
 
 def parse_options(argv=None):

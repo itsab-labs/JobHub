@@ -47,7 +47,7 @@ names shown in `.env.example`.
 ### 3. Run your first search
 
 ```powershell
-.\.venv\Scripts\python.exe main.py --jobs "DevOps" --country at --location Wien --quick
+.\.venv\Scripts\python.exe -m jobhub --jobs "DevOps" --country at --location Wien --quick
 ```
 
 This searches for DevOps jobs in Vienna. With `--quick`, JobHub requests only
@@ -56,23 +56,23 @@ the first page, with up to five results per search combination.
 To see all available options:
 
 ```powershell
-.\.venv\Scripts\python.exe main.py --help
+.\.venv\Scripts\python.exe -m jobhub --help
 ```
 
 
 ## Usage examples
 ```
 # Search directly by job title.
-.\.venv\Scripts\python.exe main.py --jobs "System Engineer"
+.\.venv\Scripts\python.exe -m jobhub --jobs "System Engineer"
 
 # Create a JSON search profile template.
-.\.venv\Scripts\python.exe main.py --create_job_template --filename joblist.json
+.\.venv\Scripts\python.exe -m jobhub --create_job_template --filename joblist.json
 
 # Edit joblist.json, then run the profiles in that file.
-.\.venv\Scripts\python.exe main.py --load_config_file joblist.json
+.\.venv\Scripts\python.exe -m jobhub --load_config_file joblist.json
 
 # Run the same profiles, requesting only the first page per search combination.
-.\.venv\Scripts\python.exe main.py --load_config_file joblist.json --quick
+.\.venv\Scripts\python.exe -m jobhub --load_config_file joblist.json --quick
 ```
 
 To run a search or create a template, choose exactly one of `--jobs`,
@@ -186,7 +186,7 @@ search for `Bioinformatiker` in Berlin. Each profile keeps its own filters.
 
 ### External Configuration
 
-Move configurable application settings and search defaults from `config.py` into a dedicated `config.toml` file.
+Move configurable application settings and search defaults from `jobhub/config.py` into a dedicated `config.toml` file.
 
 The configuration file is intended to contain:
 
@@ -198,7 +198,7 @@ The configuration file is intended to contain:
 
 TOML was selected because it provides a human-readable configuration format with support for comments, native data types and structured sections. It can be read using Python's standard library without introducing additional dependencies.
 
-The existing `config.py` will remain responsible for loading, validating and providing configuration values. Individual JSON search profiles will continue to override global search defaults where applicable.
+The existing `jobhub/config.py` will remain responsible for loading, validating and providing configuration values. Individual JSON search profiles will continue to override global search defaults where applicable.
 
 Internal constants, provider-specific restrictions, supported languages, templates and path resolution will remain managed by the application. English will remain the fixed fallback language, and quick mode will continue to request a single page with up to five results, independently of the configured pagination settings.
 
