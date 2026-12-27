@@ -62,3 +62,11 @@ TEMPLATE_COMPACT_FULL = {
     "max_days_old": DEFAULT_MAX_DAYS_OLD,
     "exclude": "Java C# Softwareentwicklung",
 }
+
+# database -------------
+TESTING = True
+
+DB_PATH_TEST = Path("jobhub_test.db")
+DB_PATH = Path("jobhub.db")
+
+ACTIVE_DB_PATH = DB_PATH_TEST if TESTING else DB_PATH

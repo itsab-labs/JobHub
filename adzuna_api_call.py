@@ -102,7 +102,7 @@ def search_jobs_adzuna(args, *, quick=False):
             "fetched_at": fetched_at,
             "jobs": jobs,
             "rejected_jobs": rejected_jobs,
-            "page_limit_reached": not quick and page == page_limit and more_pages,
+            "page_limit_reached": not quick and page == page_limit and more_pages
         }
 
         if not more_pages:

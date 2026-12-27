@@ -12,7 +12,10 @@ import sys
 from argparse import Namespace
 from datetime import UTC, datetime
 from pathlib import Path
+from contextlib import closing
 
+from database import connect_db, initialize_db, save_jobs
+from adzuna_api_call import utc_now
 import my_parser
 
 # s own modules
@@ -27,6 +30,7 @@ from config import (
 from errors import JobHubError
 from json_config import load_search_profiles
 from translations import translate
+
 
 
 def main(argv=None):
@@ -89,8 +93,15 @@ def main(argv=None):
         if path is not None:
             print(translate("rejected_jobs_saved", path=path))
 
+    seen_at = utc_now()
+
+    with closing(connect_db()) as connection:
+        initialize_db(connection)
+        save_jobs(connection, run["jobs"], seen_at)
+
     if failures:
         raise SystemExit("\n".join(failures))
+
     return run
 
 
