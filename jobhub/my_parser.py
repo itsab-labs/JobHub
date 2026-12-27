@@ -2,7 +2,7 @@
 import argparse
 from pathlib import Path
 
-from .config import DEFAULT_MAX_DAYS_OLD, MAX_JOB_AGE_DAYS, SUPPORTED_COUNTRIES
+from .config import DEFAULT_MAX_DAYS_OLD, MAX_JOB_AGE_DAYS, SUPPORTED_COUNTRIES, DEFAULT_COUNTRY
 
 
 def parse_options(argv=None):
@@ -83,7 +83,7 @@ def parse_options(argv=None):
         "-c",
         type=str,
         choices=SUPPORTED_COUNTRIES,
-        default="at",
+        default=DEFAULT_COUNTRY,
         help="Country to search for jobs, e.g. --country at",
     )
 
