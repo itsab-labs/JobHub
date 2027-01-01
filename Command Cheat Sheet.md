@@ -22,6 +22,8 @@ pip list --outdated --format=freeze | cut -d = -f 1 | xargs -n1 pip install --up
 
 https://medium.com/@pavanboro/pytest-cheat-sheet-377964bbfab1
 
+`python -m pytest`
+
 # python allgemein
 
 ## Ruff – Codequalität und typische Programmierfehler
