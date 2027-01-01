@@ -2,7 +2,13 @@
 import argparse
 from pathlib import Path
 
-from .config import DEFAULT_MAX_DAYS_OLD, MAX_JOB_AGE_DAYS, SUPPORTED_COUNTRIES, DEFAULT_COUNTRY
+from .config import (
+    DEFAULT_COUNTRY,
+    DEFAULT_MAX_DAYS_OLD,
+    MAX_JOB_AGE_DAYS,
+    SUPPORTED_COUNTRIES,
+    SEARCH_DEFAULTS
+)
 
 
 def parse_options(argv=None):
@@ -98,6 +104,7 @@ def parse_options(argv=None):
         "--full_time_only",
         "--fto",
         action="store_true",
+        default=SEARCH_DEFAULTS["full_time_only"],
         help="Only show full time jobs, e.g. --full_time_only, default: %(default)s",
     )
 

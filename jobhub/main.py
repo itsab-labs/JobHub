@@ -10,27 +10,26 @@ Version 0.2
 import json
 import sys
 from argparse import Namespace
+from contextlib import closing
 from datetime import UTC, datetime
 from pathlib import Path
-from contextlib import closing
 
-from .database import connect_db, initialize_db, save_jobs
-from .adzuna_api_call import utc_now, search_jobs_adzuna
 from . import my_parser
+from .adzuna_api_call import search_jobs_adzuna, utc_now
 
-# s own modules
+# own modules
 from .config import (
+    DEFAULT_PROFILE_PATH,
     MAX_PAGES_PER_SEARCH,
     QUICK_RESULTS_PER_PAGE,
     REJECTED_JOBS_DIR,
     SEARCH_DEFAULTS,
     TEMPLATE_COMPACT_FULL,
-    DEFAULT_PROFILE_PATH,
 )
+from .database import connect_db, initialize_db, save_jobs
 from .errors import JobHubError
 from .json_config import load_search_profiles
 from .translations import translate
-
 
 
 def main(argv=None):

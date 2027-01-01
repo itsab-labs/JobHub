@@ -4,6 +4,7 @@ language = "de"
 [search]
 country = "at"
 max_days_old = 14
+full_time_only = false
 
 [adzuna]
 results_per_page = 50

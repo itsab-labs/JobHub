@@ -10,13 +10,17 @@ Ruft Adzuna seitenweise ab und prüft jede Anzeige einzeln.
 import math
 import os
 from datetime import UTC, datetime
-from pathlib import Path
 
 import requests
 from dotenv import load_dotenv
 
 # own modules ------------------------------------------
-from .config import MAX_PAGES_PER_SEARCH, QUICK_RESULTS_PER_PAGE, RESULTS_PER_PAGE, PROJECT_DIR
+from .config import (
+    MAX_PAGES_PER_SEARCH,
+    PROJECT_DIR,
+    QUICK_RESULTS_PER_PAGE,
+    RESULTS_PER_PAGE,
+)
 from .errors import JobHubError
 
 # .env neben dieser Python-Datei laden.
